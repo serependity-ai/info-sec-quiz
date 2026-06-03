@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>信息安全刷题</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- ========== 首页 ========== -->
+        <div id="home-screen" class="screen active">
+            <header class="app-header">
+                <h1>📚 信息安全刷题</h1>
+                <p class="subtitle">共 117 题 · 单选 / 判断 / 简答</p>
+            </header>
+            <main class="home-main">
+                <div class="category-card" data-type="single_choice">
+                    <div class="card-icon">📝</div>
+                    <div class="card-info">
+                        <h2>单选题</h2>
+                        <p>65 道题目</p>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="progress-single_choice"></div>
+                        </div>
+                        <span class="progress-label" id="label-single_choice">已完成 0/65</span>
+                    </div>
+                    <div class="card-arrow">›</div>
+                </div>
+                <div class="category-card" data-type="true_false">
+                    <div class="card-icon">✅</div>
+                    <div class="card-info">
+                        <h2>判断题</h2>
+                        <p>30 道题目</p>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="progress-true_false"></div>
+                        </div>
+                        <span class="progress-label" id="label-true_false">已完成 0/30</span>
+                    </div>
+                    <div class="card-arrow">›</div>
+                </div>
+                <div class="category-card" data-type="short_answer">
+                    <div class="card-icon">📖</div>
+                    <div class="card-info">
+                        <h2>简答题</h2>
+                        <p>22 道题目（查看答案）</p>
+                    </div>
+                    <div class="card-arrow">›</div>
+                </div>
+                <div class="action-row">
+                    <button id="random-btn" class="action-btn action-btn-primary">🎲 随机刷题</button>
+                    <button id="wrong-btn" class="action-btn action-btn-secondary">📋 查看错题</button>
+                </div>
+                <button id="reset-btn" class="reset-btn">🗑️ 重置所有做题记录</button>
+            </main>
+        </div>
+
+        <!-- ========== 刷题页 ========== -->
+        <div id="quiz-screen" class="screen">
+            <header class="quiz-header">
+                <button class="btn-back" id="btn-back">← 返回</button>
+                <span id="quiz-title" class="quiz-title"></span>
+                <span id="quiz-counter" class="quiz-counter"></span>
+            </header>
+            <div class="progress-bar">
+                <div class="progress-bar-fill" id="quiz-progress"></div>
+            </div>
+            <main class="quiz-main">
+                <div class="question-number" id="question-number"></div>
+                <div class="question-text" id="question-text"></div>
+                <div class="options-list" id="options-list"></div>
+                <button id="btn-confirm" class="btn-primary btn-confirm" disabled>确认答案</button>
+                <div class="explanation-box" id="explanation-box"></div>
+                <button id="btn-next" class="btn-primary btn-next" style="display:none">
+                    下一题 →
+                </button>
+            </main>
+        </div>
+
+        <!-- ========== 结果页 ========== -->
+        <div id="result-screen" class="screen">
+            <header class="result-header">
+                <h1>🎯 练习完成</h1>
+                <p id="result-type"></p>
+            </header>
+            <div class="score-area">
+                <div class="score-circle" id="score-circle">
+                    <div class="score-value" id="score-value">0</div>
+                    <div class="score-label">分</div>
+                </div>
+                <div class="score-detail" id="score-detail"></div>
+            </div>
+            <div class="result-actions">
+                <button id="btn-review" class="btn-primary">📋 查看错题</button>
+                <button id="btn-retry" class="btn-secondary">🔄 重新练习</button>
+                <button id="btn-home" class="btn-secondary">🏠 返回首页</button>
+            </div>
+            <div class="review-section" id="review-section"></div>
+        </div>
+
+        <!-- ========== 简答题页 ========== -->
+        <div id="sa-screen" class="screen">
+            <header class="quiz-header">
+                <button class="btn-back" id="btn-sa-back">← 返回</button>
+                <span class="quiz-title">简答题 · 标准答案</span>
+                <span class="quiz-counter">共 22 题</span>
+            </header>
+            <main class="sa-main" id="sa-list"></main>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
